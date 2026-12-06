@@ -1,0 +1,215 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ArgonRemoteControl.ViewModels"
+             xmlns:models="using:ArgonRemoteControl.Models"
+             x:Class="ArgonRemoteControl.Views.ServerView"
+             x:DataType="vm:ServerViewModel">
+    <Grid>
+        <Grid IsVisible="{Binding IsDisplayNormal}" ColumnDefinitions="360,*" ColumnSpacing="16">
+            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="20" Padding="16">
+                <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+                    <TextBlock Text="Управление устройствами" Classes="page-title" FontSize="25" />
+
+                    <Border Grid.Row="1" Background="{DynamicResource SurfaceRaisedBrush}"
+                            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="16" Padding="14">
+                        <StackPanel Spacing="11">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                                <Ellipse Width="10" Height="10" Fill="{Binding IsServerRunning, Converter={StaticResource BooleanToBrushConverter}}"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding ServerStateLabel}" FontSize="15" FontWeight="Bold"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="25" RowSpacing="6">
+                                <TextBlock Text="IP-адрес" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding CurrentIp}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Row="1" Text="Порт" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Port}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10">
+                                <Button Grid.Column="0" Content="Запустить" Command="{Binding StartServerCommand}"
+                                        Classes="primary" ToolTip.Tip="Запустить сервер и ожидать входящие подключения." />
+                                <Button Grid.Column="1" Content="Остановить" Command="{Binding StopServerCommand}"
+                                        ToolTip.Tip="Остановить сервер и разорвать все активные соединения." />
+                            </Grid>
+                            <Button Content="Настройки сервера" Command="{Binding OpenSettingsCommand}" Classes="soft"
+                                    ToolTip.Tip="Настроить сетевой адаптер, порт и параметры трансляции экрана." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Background="{DynamicResource InfoSurfaceBrush}"
+                            BorderBrush="#D5E9DA" BorderThickness="1" CornerRadius="15" Padding="13">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Подключение по коду" FontSize="18" FontWeight="Bold" />
+                            <TextBlock Text="На клиенте указываются только IP-адрес и порт. Перед созданием сеанса оба пользователя сверяют один и тот же восьмизначный код."
+                                       FontSize="14" Margin="10,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="3" RowDefinitions="Auto,*" RowSpacing="9" Margin="0,4,0,0">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Text="Устройства" Classes="section-title" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="Настроить" Command="{Binding OpenClientSettingsCommand}"
+                                    CommandParameter="{Binding SelectedClient}"
+                                    ToolTip.Tip="Изменить имя выбранного устройства и его разрешения." />
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <ListBox ItemsSource="{Binding Clients}" SelectedItem="{Binding SelectedClient, Mode=TwoWay}"
+                                     IsVisible="{Binding HasClients}" Padding="0" Background="Transparent"
+                                     ToolTip.Tip="Выберите компьютер, чтобы просмотреть его экран и доступные действия.">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="Margin" Value="0" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="FocusAdorner" Value="{x:Null}" />
+                                    </Style>
+                                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="Transparent" />
+                                    </Style>
+                                    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="Transparent" />
+                                    </Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="7" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ClientInfo">
+                                        <Border Classes="device-card" Classes.selected="{Binding $parent[ListBoxItem].IsSelected}"
+                                                BorderThickness="1" CornerRadius="15" Padding="12">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto"
+                                                  ColumnSpacing="9" RowSpacing="4">
+                                                <Ellipse Width="10" Height="10" Grid.Row="0" Grid.Column="0"
+                                                         Fill="{Binding IsOnline, Converter={StaticResource BooleanToBrushConverter}}"
+                                                         VerticalAlignment="Center" />
+                                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Name}" FontSize="16" FontWeight="Bold"
+                                                           VerticalAlignment="Center" TextWrapping="Wrap" />
+                                                <Button Grid.Row="0" Grid.Column="2" Content="Удалить"
+                                                        Command="{Binding $parent[UserControl].DataContext.ForgetDeviceCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        Classes="danger" ToolTip.Tip="Удалить устройство из сохранённого списка. Если оно подключено, соединение будет закрыто." />
+                                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding StatusText}"
+                                                           FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Ip}"
+                                                           FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                <TextBlock Grid.Row="1" Grid.Column="2" Grid.RowSpan="2" Text="{Binding StreamStatus}"
+                                                           FontSize="14" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"
+                                                           VerticalAlignment="Center" TextAlignment="Right" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Border IsVisible="{Binding HasNoClients}" Background="{DynamicResource SurfaceRaisedBrush}"
+                                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="15" Padding="14"
+                                    VerticalAlignment="Top">
+                                <TextBlock Text="Пока нет сохранённых устройств. Запустите сервер и подключите компьютер по восьмизначному коду."
+                                           Foreground="{DynamicResource TextSecondaryBrush}" FontSize="15" />
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <TextBlock Text="Экран устройства" Classes="page-title" FontSize="22" VerticalAlignment="Center" />
+                    <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="14"
+                            Padding="13,9" VerticalAlignment="Center" MaxWidth="300">
+                        <TextBlock Text="{Binding SelectedClient.Name, FallbackValue='Устройство не выбрано'}"
+                                   FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="1" Background="#10271C" BorderBrush="{DynamicResource StrokeBrush}"
+                        BorderThickness="1" CornerRadius="20" ClipToBounds="True" MinHeight="280">
+                    <Grid>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
+                                    IsHitTestVisible="False" IsVisible="{Binding HasNoScreenImage}" MaxWidth="440" Margin="24">
+                            <TextBlock Text="Экран пока не получен" FontSize="23" FontWeight="Bold" Foreground="#E5F0E8"
+                                       HorizontalAlignment="Center" TextAlignment="Center" />
+                            <TextBlock Text="Выберите компьютер и запросите снимок экрана или начните трансляцию."
+                                       FontSize="16" Foreground="#B4C7B9" HorizontalAlignment="Center" TextAlignment="Center" />
+                        </StackPanel>
+                        <Image Source="{Binding Screenshot}" Stretch="Uniform" IsHitTestVisible="False" />
+                        <Image Source="{Binding Frame}" Stretch="Uniform" IsHitTestVisible="False" />
+                        <Border Background="Transparent" Focusable="True"
+                                PointerMoved="OnPointerMoved" PointerPressed="OnPointerPressed"
+                                PointerReleased="OnPointerReleased" PointerWheelChanged="OnPointerWheelChanged"
+                                KeyDown="OnKeyDown" KeyUp="OnKeyUp" TextInput="OnTextInput"
+                                ToolTip.Tip="При разрешённом управлении используйте мышь и клавиатуру для взаимодействия с удалённым компьютером." />
+                        <Button Content="На весь экран" Command="{Binding ToggleDisplayExpandedCommand}"
+                                Classes="soft" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12"
+                                ToolTip.Tip="Развернуть область удалённого экрана на всё окно." />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="10">
+                    <WrapPanel ItemSpacing="7" LineSpacing="7" HorizontalAlignment="Center">
+                        <Button Content="Снимок экрана" Command="{Binding ScreenshotCommand}" Classes="primary"
+                                ToolTip.Tip="Получить один снимок экрана выбранного компьютера." />
+                        <Button Content="{Binding StreamButtonText}" Command="{Binding ToggleStreamCommand}"
+                                ToolTip.Tip="Начать или остановить непрерывную передачу экрана." />
+                        <Button Content="Буфер обмена" Command="{Binding ClipboardCommand}"
+                                ToolTip.Tip="Получить текст из буфера обмена удалённого компьютера." />
+                        <Button Content="Разорвать соединение" Command="{Binding DisconnectClientCommand}"
+                                CommandParameter="{Binding SelectedClient}" Classes="soft"
+                                ToolTip.Tip="Отключить выбранный компьютер, сохранив его в списке устройств." />
+                        <Button Content="Перезагрузить ПК" Command="{Binding RestartCommand}"
+                                ToolTip.Tip="Перезагрузить удалённый компьютер. Требуется отдельное разрешение на нём." />
+                        <Button Content="Выключить ПК" Command="{Binding ShutdownCommand}" Classes="danger"
+                                ToolTip.Tip="Завершить работу удалённого компьютера. Требуется отдельное разрешение на нём." />
+                    </WrapPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Grid IsVisible="{Binding IsDisplayExpanded}" RowDefinitions="*,Auto" RowSpacing="10">
+            <Border Grid.Row="0" Background="#10271C" BorderBrush="{DynamicResource StrokeBrush}"
+                    BorderThickness="1" CornerRadius="20" ClipToBounds="True" MinHeight="300">
+                <Grid>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8"
+                                IsHitTestVisible="False" IsVisible="{Binding HasNoScreenImage}" MaxWidth="460" Margin="24">
+                        <TextBlock Text="Экран пока не получен" FontSize="23" FontWeight="Bold" Foreground="#E5F0E8"
+                                   HorizontalAlignment="Center" TextAlignment="Center" />
+                        <TextBlock Text="Выберите устройство и запросите снимок экрана или начните трансляцию."
+                                   FontSize="16" Foreground="#B4C7B9" HorizontalAlignment="Center" TextAlignment="Center" />
+                    </StackPanel>
+                    <Image Source="{Binding Screenshot}" Stretch="Uniform" IsHitTestVisible="False" />
+                    <Image Source="{Binding Frame}" Stretch="Uniform" IsHitTestVisible="False" />
+                    <Border Background="Transparent" Focusable="True"
+                            PointerMoved="OnPointerMoved" PointerPressed="OnPointerPressed"
+                            PointerReleased="OnPointerReleased" PointerWheelChanged="OnPointerWheelChanged"
+                            KeyDown="OnKeyDown" KeyUp="OnKeyUp" TextInput="OnTextInput"
+                            ToolTip.Tip="При разрешённом управлении используйте мышь и клавиатуру для взаимодействия с удалённым компьютером." />
+                    <Button Content="Свернуть" Command="{Binding ToggleDisplayExpandedCommand}"
+                            Classes="soft" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12"
+                            ToolTip.Tip="Вернуться к обычному виду панели сервера." />
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="10">
+                <WrapPanel ItemSpacing="7" LineSpacing="7" HorizontalAlignment="Center">
+                    <Button Content="Снимок экрана" Command="{Binding ScreenshotCommand}" Classes="primary"
+                            ToolTip.Tip="Получить один снимок экрана выбранного компьютера." />
+                    <Button Content="{Binding StreamButtonText}" Command="{Binding ToggleStreamCommand}"
+                            ToolTip.Tip="Начать или остановить непрерывную передачу экрана." />
+                    <Button Content="Буфер обмена" Command="{Binding ClipboardCommand}"
+                            ToolTip.Tip="Получить текст из буфера обмена удалённого компьютера." />
+                    <Button Content="Разорвать соединение" Command="{Binding DisconnectClientCommand}"
+                            CommandParameter="{Binding SelectedClient}" Classes="soft"
+                            ToolTip.Tip="Отключить выбранный компьютер, сохранив его в списке устройств." />
+                    <Button Content="Перезагрузить ПК" Command="{Binding RestartCommand}"
+                            ToolTip.Tip="Перезагрузить удалённый компьютер. Требуется отдельное разрешение на нём." />
+                    <Button Content="Выключить ПК" Command="{Binding ShutdownCommand}" Classes="danger"
+                            ToolTip.Tip="Завершить работу удалённого компьютера. Требуется отдельное разрешение на нём." />
+                </WrapPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

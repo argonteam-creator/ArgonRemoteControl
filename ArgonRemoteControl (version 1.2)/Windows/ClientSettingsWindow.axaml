@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonRemoteControl.ViewModels"
+        x:Class="ArgonRemoteControl.ClientSettingsWindow"
+        x:DataType="vm:ClientSettingsViewModel"
+        Width="620" Height="500" MinWidth="540" MinHeight="440"
+        CanResize="True" Background="{DynamicResource AppBackgroundBrush}" Title="Настройки устройства">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" Padding="24,20">
+      <StackPanel Spacing="5">
+        <TextBlock Text="Настройки устройства" Classes="page-title" />
+        <TextBlock Text="Задайте понятное имя и выберите, какие действия разрешены при подключении."
+                   FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="900" Margin="10,0,0,0" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="22" Spacing="16">
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                BorderThickness="1" CornerRadius="20" Padding="20">
+          <StackPanel Spacing="7">
+            <TextBlock Text="Название устройства" Classes="section-title" FontSize="20" />
+            <TextBox Text="{Binding Name, Mode=TwoWay}" ToolTip.Tip="Имя устройства, которое будет отображаться в списке сервера." />
+          </StackPanel>
+        </Border>
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                BorderThickness="1" CornerRadius="20" Padding="20">
+          <StackPanel Spacing="14">
+            <TextBlock Text="Разрешённые действия" Classes="section-title" FontSize="20" />
+            <CheckBox Content="Управление мышью" FontWeight="Normal" IsChecked="{Binding AllowMouse, Mode=TwoWay}"
+                      ToolTip.Tip="Разрешить управляющему компьютеру перемещать указатель и нажимать кнопки мыши." />
+            <CheckBox Content="Управление клавиатурой" FontWeight="Normal" IsChecked="{Binding AllowKeyboard, Mode=TwoWay}"
+                      ToolTip.Tip="Разрешить управляющему компьютеру отправлять нажатия клавиш и текст." />
+            <TextBlock Text="Если снять флажок, соответствующие действия не будут отправляться этому устройству. Разрешения на стороне управляемого компьютера всё равно имеют приоритет."
+                       FontSize="15" Margin="10,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="18">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Content="Сбросить" Command="{Binding ResetCommand}" ToolTip.Tip="Вернуть рекомендуемые значения настроек." />
+        <Button Content="Отмена" Command="{Binding CancelCommand}" ToolTip.Tip="Закрыть окно без сохранения изменений." />
+        <Button Content="Сохранить" Command="{Binding SaveCommand}" Classes="primary"
+                ToolTip.Tip="Сохранить имя устройства и выбранные разрешения." />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

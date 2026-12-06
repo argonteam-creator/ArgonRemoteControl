@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ArgonRemoteControl.ViewModels"
+             x:Class="ArgonRemoteControl.Views.ClientView"
+             x:DataType="vm:ClientViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1120" HorizontalAlignment="Center" Spacing="16" Margin="0,2,0,18">
+            <StackPanel Spacing="3" Margin="0,0,0,4">
+                <TextBlock Text="Подключение к компьютеру" Classes="page-title" />
+                <TextBlock Text="Укажите сетевой адрес управляющего компьютера. Подключение подтверждается одинаковым восьмизначным кодом на обеих сторонах."
+                           Foreground="{DynamicResource TextSecondaryBrush}" FontSize="16" Margin="15,0,0,0" />
+            </StackPanel>
+
+            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                    BorderThickness="1" CornerRadius="20" Padding="20">
+                <StackPanel Spacing="17">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="Данные подключения" Classes="section-title" />
+                        <TextBlock Text="IP-адрес и порт можно посмотреть в разделе «Управление устройствами» на управляющем компьютере."
+                                   Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,170" ColumnSpacing="14">
+                        <StackPanel Grid.Column="0" Spacing="7">
+                            <TextBlock Text="IP-адрес управляющего компьютера" Classes="field-label" />
+                            <TextBox Text="{Binding Ip, Mode=TwoWay}"
+                                     ToolTip.Tip="Введите локальный IPv4-адрес компьютера, на котором запущен ArgonRemoteControl." />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="7">
+                            <TextBlock Text="Порт" Classes="field-label" />
+                            <TextBox Text="{Binding Port, Mode=TwoWay}"
+                                     ToolTip.Tip="Введите порт сервера. По умолчанию используется 5000." />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Background="{DynamicResource InfoSurfaceBrush}" BorderBrush="#D5E9DA"
+                            BorderThickness="1" CornerRadius="15" Padding="15">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Подтверждение соединения" FontSize="18" FontWeight="Bold" />
+                            <TextBlock Text="После нажатия «Подключиться» на обоих компьютерах появится одинаковый код. Сверьте все восемь цифр и подтвердите соединение только при полном совпадении."
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" Margin="10,0,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Подключиться" Command="{Binding ConnectCommand}" Classes="primary"
+                                ToolTip.Tip="Установить защищённое соединение с указанным сервером." />
+                        <Button Content="Отключиться" Command="{Binding DisconnectCommand}"
+                                ToolTip.Tip="Завершить текущее удалённое соединение." />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                    BorderThickness="1" CornerRadius="20" Padding="20">
+                <StackPanel Spacing="14">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="Разрешения на этом компьютере" Classes="section-title" />
+                        <TextBlock Text="Вы определяете, какие действия разрешены удалённому пользователю. Настройки действуют только на этом компьютере."
+                                   Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="0">
+                        <StackPanel Spacing="4" Margin="0,0,0,12">
+                            <CheckBox Content="Управление мышью" IsChecked="{Binding AllowRemoteMouse, Mode=TwoWay}"
+                                      ToolTip.Tip="Разрешить перемещение указателя, щелчки и прокрутку." />
+                            <TextBlock Text="Перемещение указателя, щелчки и прокрутка." Margin="40,0,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <StackPanel Spacing="4" Margin="0,12">
+                            <CheckBox Content="Управление клавиатурой" IsChecked="{Binding AllowRemoteKeyboard, Mode=TwoWay}"
+                                      ToolTip.Tip="Разрешить удалённые нажатия клавиш и ввод текста." />
+                            <TextBlock Text="Нажатия клавиш и ввод текста в активное окно." Margin="40,0,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <StackPanel Spacing="4" Margin="0,12">
+                            <CheckBox Content="Передача изображения с экрана" IsChecked="{Binding AllowRemoteScreen, Mode=TwoWay}"
+                                      ToolTip.Tip="Разрешить просмотр рабочего стола и получение снимков экрана." />
+                            <TextBlock Text="Просмотр рабочего стола и создание снимков экрана." Margin="40,0,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <StackPanel Spacing="4" Margin="0,12">
+                            <CheckBox Content="Доступ к буферу обмена" IsChecked="{Binding AllowRemoteClipboard, Mode=TwoWay}"
+                                      ToolTip.Tip="Разрешить получение текстового содержимого буфера обмена." />
+                            <TextBlock Text="Передача текстового содержимого буфера обмена." Margin="40,0,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <StackPanel Spacing="4" Margin="0,12,0,0">
+                            <CheckBox Content="Завершение работы и перезагрузка" Classes="danger-option"
+                                      IsChecked="{Binding AllowRemotePowerCommands, Mode=TwoWay}"
+                                      ToolTip.Tip="Разрешить удалённое выключение или перезагрузку компьютера." />
+                            <TextBlock Text="Разрешает удалённо выключать или перезагружать этот компьютер. Включайте только при необходимости."
+                                       Margin="40,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

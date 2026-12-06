@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ArgonRemoteControl</AssemblyName>
+    <RootNamespace>ArgonRemoteControl</RootNamespace>
+    <Title>ArgonRemoteControl — версия 1.2</Title>
+    <Product>ArgonRemoteControl (version 1.2)</Product>
+    <Description>ArgonRemoteControl — приложение для защищённого удалённого управления компьютерами в локальной сети.</Description>
+    <Company>ArgonTeam</Company>
+	<Authors>ArgonTeam</Authors>
+	<Copyright>© 2026 ArgonControl Team. Все права защищены!</Copyright>
+	<ApplicationIcon>Assets\argonremotecontrol.ico</ApplicationIcon>
+    <Version>1.2.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseSystemDrawing>true</UseSystemDrawing>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	<!-- Целевая платформа -->
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	<!-- Встраивание .NET Runtime -->
+	<SelfContained>true</SelfContained>
+	<!-- Объединение зависимостей в один EXE -->
+	<PublishSingleFile>true</PublishSingleFile>
+	<!-- Встраивание нативных библиотек -->
+	<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	<!-- Создание полноценного EXE -->
+	<UseAppHost>true</UseAppHost>
+	<!-- Не удалять код, используемый через Reflection -->
+	<PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+	
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+  </ItemGroup>
+</Project>

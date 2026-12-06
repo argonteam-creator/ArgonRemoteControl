@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ArgonRemoteControl.Windows.PairingConfirmationWindow"
+        Width="540" Height="450" MinWidth="500" MinHeight="420"
+        CanResize="False" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Title="Подтверждение подключения">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" Padding="24,20">
+            <StackPanel Spacing="5">
+                <TextBlock Text="{Binding DialogTitle}" Classes="section-title" />
+                <TextBlock Text="{Binding RemoteDescription}" FontSize="16" Margin="10,0,0,0"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="24,22" Spacing="15" VerticalAlignment="Center">
+            <TextBlock Text="Сверьте восьмизначный код на обоих компьютерах"
+                       FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center" />
+            <Border Background="#10271C" BorderBrush="{DynamicResource SelectionBorderBrush}"
+                    BorderThickness="2" CornerRadius="20" Padding="22">
+                <TextBlock Text="{Binding PairingCode}" FontSize="48" Foreground="#F4FAF5"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Text="Разрешайте подключение, только если все восемь цифр полностью совпадают с кодом на другом компьютере. Если хотя бы одна цифра отличается или запрос неожиданный — отклоните его."
+                       FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="18">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0" Content="Отклонить" Click="Reject_Click"
+                        ToolTip.Tip="Отказаться от входящего подключения." />
+                <Button Grid.Column="1" Content="Коды совпадают — подтвердить" Click="Approve_Click"
+                        Classes="primary" ToolTip.Tip="Подтвердить соединение после проверки совпадения всех восьми цифр." />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

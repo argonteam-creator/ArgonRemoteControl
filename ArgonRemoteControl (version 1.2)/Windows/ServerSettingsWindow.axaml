@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonRemoteControl.ViewModels"
+        x:Class="ArgonRemoteControl.ServerSettingsWindow"
+        x:DataType="vm:ServerSettingsViewModel"
+        Width="700" Height="800" MinWidth="620" MinHeight="660"
+        CanResize="True" Background="{DynamicResource AppBackgroundBrush}" Title="Настройки сервера">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1" Padding="24,20">
+      <StackPanel Spacing="5">
+        <TextBlock Text="Настройки сервера" Classes="page-title" />
+        <TextBlock Text="Настройте сетевой адрес и качество изображения. Новые значения применятся после сохранения."
+                   FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" MaxWidth="900" Margin="10,0,0,0" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="22" Spacing="18">
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                BorderThickness="1" CornerRadius="20" Padding="20">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Сетевой адрес" Classes="section-title" />
+            <RadioButton Content="Автоматически выбрать сетевой адаптер" FontWeight="Normal" IsChecked="{Binding AutoIp, Mode=TwoWay}"
+                        ToolTip.Tip="Автоматически использовать активный локальный сетевой адаптер." />
+            <ComboBox ItemsSource="{Binding Adapters}" SelectedItem="{Binding SelectedAdapter, Mode=TwoWay}"
+                      IsEnabled="{Binding AutoIp}"
+                      ToolTip.Tip="Выберите сетевой адаптер и его локальный IPv4-адрес." />
+            <RadioButton Content="Указать IP-адрес вручную" FontWeight="Normal" IsChecked="{Binding IsManualIp, Mode=TwoWay}"
+                        ToolTip.Tip="Включите ручной ввод, если нужно привязать сервер к конкретному локальному адресу." />
+            <StackPanel Spacing="6">
+              <TextBlock Text="IP-адрес" Classes="field-label" Margin="5,0,0,0" />
+              <TextBox Text="{Binding IpAddress, Mode=TwoWay}" IsEnabled="{Binding IsManualIp}" ToolTip.Tip="Введите локальный IPv4-адрес активного сетевого адаптера."
+                       PlaceholderText="Например, 192.168.1.10" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="30">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Порт подключения" Classes="field-label" Margin="5,0,0,0" />
+                <TextBox Text="{Binding Port, Mode=TwoWay}" PlaceholderText="5000" ToolTip.Tip="Порт, на котором сервер принимает входящие подключения." />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6">
+                <TextBlock Text="Ширина кадра" Classes="field-label" Margin="5,0,0,0" />
+                <ComboBox SelectedItem="{Binding StreamResolution, Mode=TwoWay}"
+                          ToolTip.Tip="Максимальная ширина передаваемого кадра. Меньшее значение снижает нагрузку на старые компьютеры и сеть.">
+                  <x:String>800</x:String>
+                  <x:String>1280</x:String>
+                  <x:String>1600</x:String>
+                  <x:String>1920</x:String>
+                  <x:String>2560</x:String>
+                </ComboBox>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                BorderThickness="1" CornerRadius="20" Padding="20">
+          <StackPanel Spacing="16">
+            <TextBlock Text="Качество трансляции" Classes="section-title" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <TextBlock Text="Качество изображения (JPEG)" Classes="field-label" Margin="5,0,0,0" />
+              <TextBlock Grid.Column="1" Text="{Binding StreamQuality, StringFormat='{}{0:0}%'}"
+                         Foreground="{DynamicResource AccentBrush}" FontWeight="Normal" VerticalAlignment="Center" />
+            </Grid>
+            <Slider Minimum="10" Maximum="90" Value="{Binding StreamQuality, Mode=TwoWay}" ToolTip.Tip="Качество JPEG. Более высокое значение улучшает изображение, но увеличивает трафик." />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <TextBlock Text="Частота кадров" Classes="field-label" Margin="5,0,0,0" />
+              <TextBlock Grid.Column="1" Text="{Binding FPS, StringFormat='{}{0:0} кадров/с'}"
+                         Foreground="{DynamicResource AccentBrush}" FontWeight="Normal" VerticalAlignment="Center" />
+            </Grid>
+            <Slider Minimum="1" Maximum="60" Value="{Binding FPS, Mode=TwoWay}" ToolTip.Tip="Частота обновления экрана. Уменьшение значения снижает нагрузку на сеть и компьютер." />
+          </StackPanel>
+        </Border>
+        <TextBlock Text="{Binding SaveError}" Foreground="{DynamicResource DangerBrush}" FontSize="14" TextWrapping="Wrap" />
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="18">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Content="Сбросить" Command="{Binding ResetCommand}" ToolTip.Tip="Вернуть рекомендуемые значения настроек." />
+        <Button Content="Отмена" Command="{Binding CancelCommand}" ToolTip.Tip="Закрыть окно без сохранения изменений." />
+        <Button Content="Сохранить настройки" Command="{Binding SaveCommand}" Classes="primary" ToolTip.Tip="Проверить и сохранить выбранные настройки." />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

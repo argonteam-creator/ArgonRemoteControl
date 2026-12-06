@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonRemoteControl.ViewModels"
+        x:Class="ArgonRemoteControl.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1440" Height="900" MinWidth="1040" MinHeight="680"
+        CanResize="True" Background="{DynamicResource AppBackgroundBrush}"
+        Title="ArgonRemoteControl — версия 1.2">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1"
+                Padding="20,14">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="22">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="ArgonRemoteControl" FontSize="19" FontWeight="Bold" />
+                    <TextBlock Text="Версия 1.2" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="10,0,0,0" />
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="{DynamicResource SurfaceRaisedBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                        CornerRadius="16" Padding="4" HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Content="Подключение к ПК" Command="{Binding SetClientModeCommand}"
+                                Classes="top-tab" Classes.active="{Binding IsClientMode}" Width="225"
+                                ToolTip.Tip="Открыть настройки исходящего подключения к другому компьютеру." />
+                        <Button Content="Управление устройствами" Command="{Binding SetServerModeCommand}"
+                                Classes="top-tab" Classes.active="{Binding IsServerMode}" Width="225"
+                                ToolTip.Tip="Запустить сервер и управлять подключёнными компьютерами." />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="{DynamicResource SurfaceRaisedBrush}"
+                        BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                        CornerRadius="14" Padding="14,10" VerticalAlignment="Center" MinWidth="205">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
+                        <Ellipse Width="9" Height="9" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding CurrentMode}" FontSize="14" FontWeight="Bold"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Padding="20" Background="{DynamicResource AppBackgroundBrush}">
+            <ContentControl Content="{Binding CurrentView}" />
+        </Border>
+    </Grid>
+</Window>
